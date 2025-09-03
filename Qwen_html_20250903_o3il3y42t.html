@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 J'apprends ma religion - By Benié</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a5f23;
+            --secondary: #0d3b1e;
+            --accent: #ffd700;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ffffff;
+            --dark: #000000;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(45deg, var(--accent), #ffb700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .signature {
+            font-size: 1rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+        
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        /* Home Screen */
+        .home-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .logo {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .description {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .developer-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .developer-title {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .developer-content {
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 150px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .level-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .level-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .level-card:hover::before {
+            left: 100%;
+        }
+        
+        .level-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .level-name {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .level-desc {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .level-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--success);
+            text-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+        }
+        
+        /* Game Screen */
+        .game-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+        
+        .info-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .question-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .level-indicator {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.1));
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        
+        .question-number {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        .options-container {
+            display: grid;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .option.selected {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.1));
+            border-color: var(--accent);
+        }
+        
+        .option.correct {
+            background: linear-gradient(45deg, rgba(46, 204, 113, 0.3), rgba(46, 204, 113, 0.1));
+            border-color: var(--success);
+            animation: correctPulse 0.5s ease;
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(45deg, rgba(231, 76, 60, 0.3), rgba(231, 76, 60, 0.1));
+            border-color: var(--danger);
+            animation: incorrectShake 0.5s ease;
+        }
+        
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .explanation {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin: 25px 0;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .explanation-title {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .explanation-content {
+            line-height: 1.6;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            background: linear-gradient(45deg, var(--accent), #ffb700);
+            color: var(--secondary);
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            min-width: 180px;
+        }
+        
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        button:disabled {
+            background: #666;
+            transform: none;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        .quit-btn {
+            background: linear-gradient(45deg, var(--danger), #c0392b);
+            color: white;
+        }
+        
+        .continue-btn {
+            background: linear-gradient(45deg, var(--success), #27ae60);
+            color: white;
+        }
+        
+        .sound-controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .sound-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        /* Result Screen */
+        .result-screen {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        .result-title {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            margin: 40px 0;
+            line-height: 1.7;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .stats {
+                gap: 15px;
+            }
+            
+            .stat-card {
+                padding: 15px;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-star-and-crescent"></i> J'apprends ma religion</h1>
+            <p class="subtitle">Découvrez et approfondissez vos connaissances sur l'Islam</p>
+            <p class="signature">By Benié</p>
+        </header>
+        
+        <!-- Page d'accueil -->
+        <div id="home-screen" class="home-screen screen active">
+            <div class="logo">
+                <i class="fas fa-infinity"></i>
+            </div>
+            
+            <p class="description">
+                Bienvenue dans "J'apprends ma religion" ! Une application interactive pour découvrir, 
+                apprendre et approfondir vos connaissances sur l'Islam, le Coran, les Hadiths, 
+                la vie du Prophète Muhammad (PSL) et la culture islamique. 
+                Répondez aux questions et enrichissez votre compréhension de la foi islamique !
+            </p>
+            
+            <div class="developer-section">
+                <h3 class="developer-title"><i class="fas fa-user"></i> À propos du développeur</h3>
+                <div class="developer-content">
+                    <p>Je suis <strong>Benié Bi Kala Hassler</strong>, un jeune ivoirien originaire de la communauté Gouro. J'ai embrassé l'Islam en 2013, marquant le début d'un parcours spirituel et intellectuel profond.</p>
+                    <p>Passionné par la technologie et l'éducation islamique, j'ai créé cette application pour aider les musulmans et ceux qui souhaitent découvrir l'Islam à approfondir leurs connaissances de manière interactive et ludique.</p>
+                    <p>En tant que membre actif de la communauté musulmane ivoirienne, je souhaite contribuer à la diffusion des enseignements authentiques de l'Islam et à la promotion de la culture islamique en Côte d'Ivoire.</p>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Questions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Thèmes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Apprentissage</div>
+                </div>
+            </div>
+            
+            <div class="levels">
+                <div class="level-card" onclick="startGame('toutes')">
+                    <div class="level-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <div class="level-name">Mode Infini</div>
+                    <div class="level-desc">Questions illimitées sur tous les sujets</div>
+                    <div class="level-amount">Apprentissage Continu</div>
+                </div>
+                
+                <div class="level-card" onclick="startGame('facile')">
+                    <div class="level-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="level-name">Bases de l'Islam</div>
+                    <div class="level-desc">Questions de niveau débutant</div>
+                    <div class="level-amount">Fondamentaux</div>
+                </div>
+                
+                <div class="level-card" onclick="startGame('difficile')">
+                    <div class="level-icon">
+                        <i class="fas fa-dragon"></i>
+                    </div>
+                    <div class="level-name">Expert ULTRA</div>
+                    <div class="level-desc">Questions de niveau extrême</div>
+                    <div class="level-amount">Défi Suprême</div>
+                </div>
+            </div>
+            
+            <div class="sound-controls">
+                <button class="sound-toggle" onclick="toggleSound()">
+                    <i class="fas fa-volume-up"></i> Sons Activés
+                </button>
+            </div>
+        </div>
+        
+        <!-- Écran de jeu -->
+        <div id="quiz-screen" class="screen">
+            <div class="game-info">
+                <div class="info-item">
+                    <div class="info-label">Question</div>
+                    <div class="info-value" id="question-count">1</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Bonnes</div>
+                    <div class="info-value" id="correct-count">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Erreurs</div>
+                    <div class="info-value" id="wrong-count">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Précision</div>
+                    <div class="info-value" id="accuracy">0%</div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="level-indicator" id="level-indicator">Mode Infini</div>
+                <div class="question-text" id="question-text"></div>
+            </div>
+            
+            <div class="options-container" id="options-container"></div>
+            
+            <div class="explanation" id="explanation">
+                <div class="explanation-title"><i class="fas fa-lightbulb"></i> Explication</div>
+                <div class="explanation-content" id="explanation-content"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="quit-btn" class="quit-btn">
+                    <i class="fas fa-door-open"></i> Quitter
+                </button>
+                <button id="continue-btn" class="continue-btn" style="display: none;">
+                    <i class="fas fa-arrow-right"></i> Question Suivante
+                </button>
+            </div>
+        </div>
+        
+        <!-- Écran de résultats -->
+        <div id="result-screen" class="result-screen screen">
+            <h2 class="result-title">
+                <i class="fas fa-chart-line"></i> Vos Résultats
+            </h2>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="final-questions">0</div>
+                    <div class="stat-label">Questions</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="final-correct">0</div>
+                    <div class="stat-label">Bonnes Réponses</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="final-wrong">0</div>
+                    <div class="stat-label">Erreurs</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="final-accuracy">0%</div>
+                    <div class="stat-label">Précision</div>
+                </div>
+            </div>
+            
+            <div class="message" id="result-message"></div>
+            
+            <div class="developer-section">
+                <h3 class="developer-title"><i class="fas fa-heart"></i> Message du développeur</h3>
+                <div class="developer-content">
+                    <p>J'espère que cette application vous a permis d'approfondir vos connaissances sur l'Islam. Que chaque question ait été une opportunité d'apprendre et de grandir spirituellement.</p>
+                    <p class="signature" style="margin-top: 15px; font-style: italic;">Baraka Allahu fikum,<br>Benié Bi Kala Hassler</p>
+                </div>
+            </div>
+            
+            <button id="restart-btn">
+                <i class="fas fa-redo"></i> Recommencer
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Base de données complète avec questions hyper difficiles pour le mode expert
+        const allQuestions = [
+            // Questions de base (mode infini et facile)
+            {
+                question: "Quelle est la signification de l'acronyme AEEMCI ?",
+                options: [
+                    "Association des Étudiants Musulmans de Côte d'Ivoire",
+                    "Alliance des Étudiants Musulmans de Côte d'Ivoire",
+                    "Association des Étudiants Musulmans de Côte d'Ivoire et du Monde",
+                    "Assemblée des Étudiants Musulmans de Côte d'Ivoire"
+                ],
+                answer: 0,
+                explanation: "L'AEEMCI signifie 'Association des Étudiants Musulmans de Côte d'Ivoire'. C'est une organisation qui regroupe les étudiants musulmans ivoiriens et vise à promouvoir l'éducation islamique et les valeurs musulmanes dans les milieux universitaires.",
+                category: "aeemci"
+            },
+            {
+                question: "Combien de fois par jour le musulman accompli-t-il la prière obligatoire ?",
+                options: [
+                    "3 fois",
+                    "4 fois",
+                    "5 fois",
+                    "7 fois"
+                ],
+                answer: 2,
+                explanation: "Le musulman accompli 5 prières obligatoires par jour : Fajr (aube), Dhuhr (midi), Asr (après-midi), Maghrib (crépuscule) et Isha (nuit). Ces prières sont l'un des cinq piliers de l'Islam.",
+                category: "prieres"
+            },
+            {
+                question: "Quel est le mois sacré pendant lequel le Coran a été révélé ?",
+                options: [
+                    "Cha'ban",
+                    "Dhou al-Hijjah",
+                    "Ramadan",
+                    "Mouharram"
+                ],
+                answer: 2,
+                explanation: "Le Coran a été révélé pendant le mois de Ramadan. C'est le mois sacré où les musulmans jeûnent et où la première révélation a été descendue sur le Prophète Muhammad (PSL) dans la grotte de Hira.",
+                category: "coran"
+            },
+            {
+                question: "Quel est le nom de l'ange qui a apporté la révélation coranique au Prophète Muhammad (PSL) ?",
+                options: [
+                    "Mikaïl",
+                    "Israfil",
+                    "Jibril",
+                    "Azraïl"
+                ],
+                answer: 2,
+                explanation: "L'archange Jibril (Gabriel en français) est celui qui a apporté les révélations coraniques au Prophète Muhammad (PSL). Il est considéré comme l'ange de la révélation dans les trois religions monothéistes.",
+                category: "anges"
+            },
+            {
+                question: "Quel est le 5ème pilier de l'Islam ?",
+                options: [
+                    "La prière (Salat)",
+                    "Le pèlerinage (Hajj)",
+                    "L'aumône légale (Zakat)",
+                    "Le jeûne (Sawm)"
+                ],
+                answer: 1,
+                explanation: "Les cinq piliers de l'Islam sont : 1) Chahada (profession de foi), 2) Salat (prière), 3) Zakat (aumône légale), 4) Sawm (jeûne du Ramadan), 5) Hajj (pèlerinage à La Mecque).",
+                category: "piliers"
+            },
+            
+            // Questions expertes ultra-difficiles
+            {
+                question: "Quel est le nom arabe de la bataille de Badr et quelle en est la signification littérale ?",
+                options: [
+                    "الفتح - La Victoire",
+                    "البدر - La Pleine Lune",
+                    "النصر - Le Triomphe",
+                    "الغلبة - La Domination"
+                ],
+                answer: 1,
+                explanation: "La bataille de Badr s'appelle ainsi en arabe 'البدر' qui signifie 'la pleine lune'. Elle eut lieu le 17 Ramadan 2 AH (624 CE) et fut la première grande victoire des musulmans face aux Quraish de La Mecque.",
+                category: "prophete_expert"
+            },
+            {
+                question: "Quel compagnon du Prophète a été surnommé 'Sayyid al-Shuhada' (Seigneur des Martyrs) et pourquoi ?",
+                options: [
+                    "Hamza ibn Abdul-Muttalib",
+                    "Ali ibn Abi Talib",
+                    "Othman ibn Affan",
+                    "Abdullah ibn Rawaha"
+                ],
+                answer: 0,
+                explanation: "Hamza ibn Abdul-Muttalib, oncle du Prophète Muhammad (PSL), fut surnommé 'Sayyid al-Shuhada' (Seigneur des Martyrs) en raison de son statut noble et de son martyr lors de la bataille d'Uhud. Il était connu pour sa bravoure et sa force.",
+                category: "compagnons"
+            },
+            {
+                question: "Quelle est la signification exacte de 'Laylat al-Qadr' et quel verset du Coran la décrit comme 'meilleure que mille mois' ?",
+                options: [
+                    "Sourate 97, verset 3",
+                    "Sourate 44, verset 3",
+                    "Sourate 74, verset 3",
+                    "Sourate 25, verset 3"
+                ],
+                answer: 0,
+                explanation: "La Laylat al-Qadr (Nuit du Destin) est décrite dans la Sourate Al-Qadr (Sourate 97), verset 3 : 'La nuit du Décret est meilleure que mille mois.' Cette nuit se situe dans les dix derniers jours de Ramadan.",
+                category: "coran_expert"
+            },
+            {
+                question: "Quel est le nom du Hadith Qudsi qui commence par 'Ô mes serviteurs, vous êtes dans l'erreur...' et quelle est sa signification spirituelle ?",
+                options: [
+                    "Hadith de la Miséricorde",
+                    "Hadith du Pèlerinage",
+                    "Hadith de l'Erreur",
+                    "Hadith de la Lumière"
+                ],
+                answer: 0,
+                explanation: "Le Hadith Qudsi de la Miséricorde commence par 'Ô mes serviteurs, vous êtes dans l'erreur...'. Il souligne la miséricorde infinie d'Allah et Son invitation au repentir. Ce hadith est rapporté par Muslim et autres.",
+                category: "hadiths"
+            },
+            {
+                question: "Quelle est la date exacte de la mort du Prophète Muhammad (PSL) selon le calendrier hégirien ?",
+                options: [
+                    "12 Rabi' al-Awwal 11 AH",
+                    "28 Safar 11 AH",
+                    "12 Rabi' al-Thani 11 AH",
+                    "28 Ramadan 11 AH"
+                ],
+                answer: 0,
+                explanation: "Le Prophète Muhammad (PSL) est décédé le lundi 12 Rabi' al-Awwal 11 AH (correspondant au 8 juin 632 CE) à Médine. Cette date est cruciale dans l'histoire islamique et marque la fin de la révélation coranique.",
+                category: "prophete_expert"
+            },
+            {
+                question: "Quel est le nom de la sourate qui contient les versets 'Dis : Il est Allah, Unique' et quel est son surnom dans la tradition islamique ?",
+                options: [
+                    "Sourate Al-Falaq - Le Lever",
+                    "Sourate Al-Ikhlas - La Pureté",
+                    "Sourate An-Nas - Les Hommes",
+                    "Sourate Al-Kawthar - L'Abondance"
+                ],
+                answer: 1,
+                explanation: "La Sourate Al-Ikhlas (Sourate 112) contient les versets 'Dis : Il est Allah, Unique'. Elle est surnommée '三分之一 du Coran' car le Prophète (PSL) a dit qu'elle équivaut à un tiers du Coran en mérite.",
+                category: "coran_expert"
+            },
+            {
+                question: "Quel est le nom de l'architecte musulman qui a conçu la mosquée de Cordoue et quelle était son origine ethnique ?",
+                options: [
+                    "Abd al-Rahman Ier - Omeyyade arabe",
+                    "Al-Hakam II - Omeyyade espagnol",
+                    "Abou l-Walid - Converti chrétien",
+                    "Ibn Rushd - Philosophe andalou"
+                ],
+                answer: 2,
+                explanation: "Abd al-Rahman Ier, un prince omeyyade d'origine arabe syrienne, a initié la construction de la Grande Mosquée de Cordoue. L'architecte principal était un converti chrétien nommé Abou l-Walid qui a conçu l'architecture distinctive des arcades et des colonnes.",
+                category: "architecture"
+            },
+            {
+                question: "Quel est le nom de la bataille où le Prophète (PSL) a dit 'Je suis le Prophète, et en dessous de moi se trouve la monture du Prophète' ?",
+                options: [
+                    "Bataille de Badr",
+                    "Bataille d'Uhud",
+                    "Bataille de Khandaq",
+                    "Bataille de Hunayn"
+                ],
+                answer: 3,
+                explanation: "Lors de la bataille de Hunayn (630 CE), le Prophète Muhammad (PSL) prononça cette phrase célèbre après avoir été surpris par l'embuscade des Hawazin. Malgré le moment critique, les musulmans remportèrent la victoire grâce à l'intervention divine.",
+                category: "batailles"
+            },
+            {
+                question: "Quelle est la signification du terme 'Isra' dans 'Al-Isra wal-Mi'raj' et quel verset du Coran le décrit ?",
+                options: [
+                    "Voyage nocturne - Sourate 17, verset 1",
+                    "Ascension - Sourate 53, verset 1",
+                    "Prière - Sourate 70, verset 1",
+                    "Vision - Sourate 81, verset 1"
+                ],
+                answer: 0,
+                explanation: "'Isra' signifie 'voyage nocturne' en arabe. Il est décrit dans la Sourate Al-Isra (Sourate 17), verset 1 : 'Gloire à Celui Qui fit voyager de nuit Son serviteur du Haram sacré au Haram lointain...'. Cela fait référence au voyage de La Mecque à Jérusalem.",
+                category: "miracles"
+            }
+        ];
+
+        // Variables de jeu
+        let currentQuestionIndex = 0;
+        let questionsAnswered = 0;
+        let correctAnswers = 0;
+        let wrongAnswers = 0;
+        let selectedOption = null;
+        let currentDifficulty = "";
+        let usedQuestions = []; // Pour éviter les répétitions
+        let currentQuestion = null;
+        let soundEnabled = true;
+
+        // Éléments DOM
+        const homeScreen = document.getElementById('home-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const quitBtn = document.getElementById('quit-btn');
+        const continueBtn = document.getElementById('continue-btn');
+        const questionCountEl = document.getElementById('question-count');
+        const correctCountEl = document.getElementById('correct-count');
+        const wrongCountEl = document.getElementById('wrong-count');
+        const accuracyEl = document.getElementById('accuracy');
+        const levelIndicator = document.getElementById('level-indicator');
+        const explanationEl = document.getElementById('explanation');
+        const explanationContent = document.getElementById('explanation-content');
+        const restartBtn = document.getElementById('restart-btn');
+        const finalQuestionsEl = document.getElementById('final-questions');
+        const finalCorrectEl = document.getElementById('final-correct');
+        const finalWrongEl = document.getElementById('final-wrong');
+        const finalAccuracyEl = document.getElementById('final-accuracy');
+        const resultMessageEl = document.getElementById('result-message');
+        const soundToggle = document.querySelector('.sound-toggle');
+
+        // Création des éléments audio
+        const correctSound = new Audio("data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFfHl9g4eJhHx4eH6BhIeFf3t8f4GEiYd+eXh6fYGEiYZ8d3V3e4GEiYZ7dXR1eYCEiYd7dHNzdHd8gYOFfHd2dXZ4e4CBgH16eXl6e3x9fHt7fH1+fn5/fn9/gH+AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg......");
+        const wrongSound = new Audio("data:audio/wav;base64,UklGRlwGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC......");
+
+        // Jouer un son
+        function playSound(isCorrect) {
+            if (!soundEnabled) return;
+            
+            try {
+                if (isCorrect) {
+                    correctSound.currentTime = 0;
+                    correctSound.play().catch(e => console.log('Erreur de lecture audio:', e));
+                } else {
+                    wrongSound.currentTime = 0;
+                    wrongSound.play().catch(e => console.log('Erreur de lecture audio:', e));
+                }
+            } catch (error) {
+                console.log('Impossible de jouer le son:', error);
+            }
+        }
+
+        // Basculer le son
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            soundToggle.innerHTML = soundEnabled ? 
+                '<i class="fas fa-volume-up"></i> Sons Activés' : 
+                '<i class="fas fa-volume-mute"></i> Sons Désactivés';
+        }
+
+        // Démarrer le jeu
+        function startGame(difficulty) {
+            currentDifficulty = difficulty;
+            questionsAnswered = 0;
+            correctAnswers = 0;
+            wrongAnswers = 0;
+            usedQuestions = [];
+            
+            updateStats();
+            homeScreen.classList.remove('active');
+            quizScreen.classList.add('active');
+            
+            showRandomQuestion();
+        }
+
+        // Afficher une question aléatoire
+        function showRandomQuestion() {
+            // Filtrer les questions selon la difficulté
+            let filteredQuestions = allQuestions;
+            if (currentDifficulty === 'facile') {
+                filteredQuestions = allQuestions.filter(q => 
+                    ['aeemci', 'prieres', 'coran', 'anges', 'piliers'].includes(q.category)
+                );
+            } else if (currentDifficulty === 'difficile') {
+                filteredQuestions = allQuestions.filter(q => 
+                    ['prophete_expert', 'compagnons', 'coran_expert', 'hadiths', 'batailles', 'miracles', 'architecture'].includes(q.category)
+                );
+            }
+            
+            // Trouver une question non utilisée
+            let availableQuestions = filteredQuestions.filter((q, index) => 
+                !usedQuestions.includes(filteredQuestions.indexOf(q))
+            );
+            
+            // Si toutes les questions ont été utilisées, réinitialiser
+            if (availableQuestions.length === 0) {
+                usedQuestions = [];
+                availableQuestions = filteredQuestions;
+            }
+            
+            // Sélectionner une question aléatoire
+            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            currentQuestion = availableQuestions[randomIndex];
+            const globalIndex = filteredQuestions.indexOf(currentQuestion);
+            usedQuestions.push(globalIndex);
+            
+            // Afficher la question
+            questionText.textContent = currentQuestion.question;
+            questionCountEl.textContent = questionsAnswered + 1;
+            
+            // Mettre à jour l'indicateur de niveau
+            if (currentDifficulty === 'facile') {
+                levelIndicator.textContent = "Niveau Débutant";
+            } else if (currentDifficulty === 'difficile') {
+                levelIndicator.textContent = "Niveau Expert ULTRA";
+            } else {
+                levelIndicator.textContent = "Mode Infini";
+            }
+            
+            // Afficher les options
+            optionsContainer.innerHTML = '';
+            explanationEl.classList.remove('show');
+            continueBtn.style.display = 'none';
+            
+            currentQuestion.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option;
+                optionElement.dataset.index = index;
+                
+                optionElement.addEventListener('click', () => selectOption(optionElement, index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            selectedOption = null;
+        }
+
+        // Sélectionner une option
+        function selectOption(element, index) {
+            // Empêcher la sélection multiple
+            if (selectedOption !== null) return;
+            
+            // Désélectionner l'option précédente
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Sélectionner la nouvelle option
+            element.classList.add('selected');
+            selectedOption = index;
+            
+            // Vérifier la réponse
+            checkAnswer();
+        }
+
+        // Vérifier la réponse
+        function checkAnswer() {
+            const options = document.querySelectorAll('.option');
+            
+            // Désactiver les clics
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            questionsAnswered++;
+            
+            // Marquer la bonne et la mauvaise réponse
+            options[currentQuestion.answer].classList.add('correct');
+            
+            if (selectedOption !== currentQuestion.answer) {
+                options[selectedOption].classList.add('incorrect');
+                wrongAnswers++;
+                playSound(false); // Son d'erreur
+            } else {
+                correctAnswers++;
+                playSound(true); // Son de succès
+            }
+            
+            // Afficher l'explication
+            explanationContent.textContent = currentQuestion.explanation;
+            explanationEl.classList.add('show');
+            
+            // Afficher le bouton pour continuer
+            continueBtn.style.display = 'block';
+            
+            // Mettre à jour les statistiques
+            updateStats();
+        }
+
+        // Mettre à jour les statistiques
+        function updateStats() {
+            correctCountEl.textContent = correctAnswers;
+            wrongCountEl.textContent = wrongAnswers;
+            
+            const total = correctAnswers + wrongAnswers;
+            const accuracy = total > 0 ? Math.round((correctAnswers / total) * 100) : 0;
+            accuracyEl.textContent = `${accuracy}%`;
+        }
+
+        // Passer à la question suivante
+        function nextQuestion() {
+            showRandomQuestion();
+        }
+
+        // Terminer le jeu et afficher les résultats
+        function endGame() {
+            quizScreen.classList.remove('active');
+            resultScreen.classList.add('active');
+            
+            // Mettre à jour les résultats finaux
+            finalQuestionsEl.textContent = questionsAnswered;
+            finalCorrectEl.textContent = correctAnswers;
+            finalWrongEl.textContent = wrongAnswers;
+            
+            const finalAccuracy = questionsAnswered > 0 ? Math.round((correctAnswers / questionsAnswered) * 100) : 0;
+            finalAccuracyEl.textContent = `${finalAccuracy}%`;
+            
+            // Message personnalisé selon la performance
+            let message = "";
+            if (finalAccuracy >= 80) {
+                message = "🎉 Exceptionnel ! Vous avez atteint le niveau de connaissance d'un savant islamique !<br><br>您的知識深度令人印象深刻！";
+            } else if (finalAccuracy >= 60) {
+                message = "👍 Excellent ! Vous avez une connaissance approfondie de l'Islam et de ses détails subtils.<br><br>Continuez votre voyage d'apprentissage !";
+            } else if (finalAccuracy >= 40) {
+                message = "📚 Très bien ! Vous avez de bonnes connaissances.<br><br>Les questions expertes sont très difficiles - continuez à étudier !";
+            } else {
+                message = "📖 Les questions expertes sont extrêmement difficiles même pour les experts.<br><br>Chaque tentative est une opportunité d'apprendre - ne vous découragez pas !";
+            }
+            
+            resultMessageEl.innerHTML = message;
+        }
+
+        // Quitter le jeu
+        function quitGame() {
+            if (questionsAnswered > 0) {
+                endGame();
+            } else {
+                quizScreen.classList.remove('active');
+                homeScreen.classList.add('active');
+            }
+        }
+
+        // Redémarrer le jeu
+        function restartGame() {
+            resultScreen.classList.remove('active');
+            homeScreen.classList.add('active');
+        }
+
+        // Événements
+        quitBtn.addEventListener('click', quitGame);
+        continueBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', restartGame);
+
+        // Animation au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.querySelector('.logo').style.animation = 'pulse 2s infinite';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
